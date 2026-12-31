@@ -178,8 +178,8 @@ mlb-pitcher-predictor/
 │
 ├── pitcher_predictor.py        # Main pipeline — load, train, predict, compare
 ├── requirements.txt            # Dependencies
-├── pitchers.csv                # Historical data 2019–2024 (not committed — see Data Setup)
-├── pitchers_2025.csv           # 2025 season data (not committed — see Data Setup)
+├── pitchers.csv                # Historical data 2019–2024 (included)
+├── pitchers_2025.csv           # 2025 season data (included)
 │
 ├── outputs/
 │   ├── era_2025_vs_actual.csv          # ERA predictions vs actual 2025
@@ -201,10 +201,18 @@ cd mlb_era_whip
 ```
 
 ### 2. Create and activate a virtual environment
+**Use Python 3.11.** PyCaret 3.3.2 does not support Python 3.12 or newer.
+
+Windows:
 ```bash
-python -m venv venv
-venv\Scripts\activate      # Windows
-source venv/bin/activate   # Mac/Linux
+py -3.11 -m venv venv
+venv\Scripts\activate
+```
+
+Mac/Linux:
+```bash
+python3.11 -m venv venv
+source venv/bin/activate
 ```
 
 ### 3. Install dependencies
@@ -217,7 +225,7 @@ pip install -r requirements.txt
 
 ## Data Setup
 
-This project uses publicly available data from [Baseball Savant](https://baseballsavant.mlb.com). CSV files are not committed to this repo — download them using the links below.
+This project uses publicly available data from [Baseball Savant](https://baseballsavant.mlb.com). Both CSV files are included in this repo, so no download is needed to run the model. To refresh the data, download new copies from the links below and save them over the existing files.
 
 ### Historical Data (2019–2024) — save as `pitchers.csv`
 ```
@@ -272,7 +280,7 @@ python pitcher_predictor.py
 
 ## Technologies
 
-- **Python** — pandas, numpy, matplotlib, seaborn
+- **Python 3.11** — pandas, numpy, matplotlib, seaborn
 - **PyCaret** — AutoML model comparison and selection
 - **Baseball Savant** — Statcast data source
 - **scikit-learn** — underlying model implementations
