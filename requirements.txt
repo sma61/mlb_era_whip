@@ -4,3 +4,6 @@ pandas
 numpy
 matplotlib
 seaborn
+optuna-integration[sklearn]
+six
+lightgbm==4.6.0
